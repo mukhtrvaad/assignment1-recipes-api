@@ -1,9 +1,12 @@
 function isValidDate(value) {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+  if (typeof value !== 'string') {
     return false;
   }
+
   const date = new Date(value);
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+
+  return !isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === value;
 }
 
 function validate(body, partial) {
@@ -16,13 +19,15 @@ function validate(body, partial) {
     } else {
       errors.push('description must be a non-empty string');
     }
-  } 
+  } else if (!partial) {
+    errors.push('description is required');
+  }
 
   if (body.amount !== undefined) {
-    if (typeof body.amount === 'number' && Number.isFinite(body.amount) && body.amount > 0) {
+    if (typeof body.amount === 'number' && body.amount > 0 && Number.isFinite(body.amount)) {
       data.amount = body.amount;
     } else {
-      errors.push('amount must be a number greater than 0');
+      errors.push('amount must be greater than 0');
     }
   } else if (!partial) {
     errors.push('amount is required');
@@ -42,10 +47,8 @@ function validate(body, partial) {
     if (isValidDate(body.date)) {
       data.date = body.date;
     } else {
-      errors.push('date must be a valid date in format YYYY-MM-DD');
+      errors.push('date must be YYYY-MM-DD');
     }
-  } else if (!partial) {
-    errors.push('date is required');
   }
 
   return { errors, data };
