@@ -6,8 +6,8 @@ const { validate } = require('./validate');
 function getInfo(req, res) {
   sendJson(res, 200, {
     data: {
-      fullName: 'ВАШЕ ПОЛНОЕ ИМЯ',
-      group: 'ВАША ГРУППА',
+      fullName: 'Mukhtarova Dana',
+      group: 'SE-2530',
       variant: 3,
       resource: 'recipes',
       endpoints: [
