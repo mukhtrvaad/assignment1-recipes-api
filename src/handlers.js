@@ -8,45 +8,45 @@ function getInfo(req, res) {
     data: {
       fullName: 'Mukhtarova Dana',
       group: 'SE-2530',
-      variant: 3,
-      resource: 'recipes',
+      variant: 9,
+      resource: 'expenses',
       endpoints: [
         'GET /',
-        'GET /api/recipes?difficulty=<value>',
-        'GET /api/recipes/:id',
-        'POST /api/recipes',
-        'PUT /api/recipes/:id',
-        'PATCH /api/recipes/:id',
-        'DELETE /api/recipes/:id',
+        'GET /api/expenses?category=<value>',
+        'GET /api/expenses/:id',
+        'POST /api/expenses',
+        'PUT /api/expenses/:id',
+        'PATCH /api/expenses/:id',
+        'DELETE /api/expenses/:id',
       ],
     },
   });
 }
 
-async function listRecipes(req, res, id, query) {
+async function listExpenses(req, res, id, query) {
   let records = await storage.readAll();
 
-  const difficulty = query.get('difficulty');
-  if (difficulty !== null) {
+  const category = query.get('category');
+  if (category !== null) {
     records = records.filter(
-      (recipe) => recipe.difficulty.toLowerCase() === difficulty.toLowerCase()
+      (expense) => expense.category.toLowerCase() === category.toLowerCase()
     );
   }
 
   sendJson(res, 200, { count: records.length, data: records });
 }
 
-async function getRecipe(req, res, id) {
+async function getExpense(req, res, id) {
   const records = await storage.readAll();
-  const recipe = records.find((r) => r.id === id);
+  const expense = records.find((r) => r.id === id);
 
-  if (!recipe) {
-    return sendError(res, 404, 'Recipe not found');
+  if (!expense) {
+    return sendError(res, 404, 'Expense not found');
   }
-  sendJson(res, 200, { data: recipe });
+  sendJson(res, 200, { data: expense });
 }
 
-async function createRecipe(req, res) {
+async function createExpense(req, res) {
   const body = await parseBody(req);
   if (!body) {
     return sendError(res, 400, 'Invalid JSON');
@@ -58,7 +58,7 @@ async function createRecipe(req, res) {
   }
 
   const now = new Date().toISOString();
-  const recipe = {
+  const expense = {
     id: crypto.randomUUID(),
     ...data,
     createdAt: now,
@@ -66,17 +66,17 @@ async function createRecipe(req, res) {
   };
 
   const records = await storage.readAll();
-  records.push(recipe);
+  records.push(expense);
   await storage.writeAll(records);
 
-  sendJson(res, 201, { data: recipe }, { Location: `/api/recipes/${recipe.id}` });
+  sendJson(res, 201, { data: expense }, { Location: `/api/expenses/${expense.id}` });
 }
 
-async function replaceRecipe(req, res, id) {
+async function replaceExpense(req, res, id) {
   const records = await storage.readAll();
   const index = records.findIndex((r) => r.id === id);
   if (index === -1) {
-    return sendError(res, 404, 'Recipe not found');
+    return sendError(res, 404, 'Expense not found');
   }
 
   const body = await parseBody(req);
@@ -101,11 +101,11 @@ async function replaceRecipe(req, res, id) {
   sendJson(res, 200, { data: records[index] });
 }
 
-async function updateRecipe(req, res, id) {
+async function updateExpense(req, res, id) {
   const records = await storage.readAll();
   const index = records.findIndex((r) => r.id === id);
   if (index === -1) {
-    return sendError(res, 404, 'Recipe not found');
+    return sendError(res, 404, 'Expense not found');
   }
 
   const body = await parseBody(req);
@@ -128,11 +128,11 @@ async function updateRecipe(req, res, id) {
   sendJson(res, 200, { data: records[index] });
 }
 
-async function deleteRecipe(req, res, id) {
+async function deleteExpense(req, res, id) {
   const records = await storage.readAll();
   const index = records.findIndex((r) => r.id === id);
   if (index === -1) {
-    return sendError(res, 404, 'Recipe not found');
+    return sendError(res, 404, 'Expense not found');
   }
 
   records.splice(index, 1);
@@ -144,10 +144,10 @@ async function deleteRecipe(req, res, id) {
 
 module.exports = {
   getInfo,
-  listRecipes,
-  getRecipe,
-  createRecipe,
-  replaceRecipe,
-  updateRecipe,
-  deleteRecipe,
+  listExpenses,
+  getExpense,
+  createExpense,
+  replaceExpense,
+  updateExpense,
+  deleteExpense,
 };

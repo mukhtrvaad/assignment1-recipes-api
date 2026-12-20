@@ -14,20 +14,20 @@ function route(req, res, url) {
     return methodNotAllowed(res, 'GET');
   }
 
-  const isRecipesPath = parts[0] === 'api' && parts[1] === 'recipes';
+  const isExpensesPath = parts[0] === 'api' && parts[1] === 'expenses';
 
-  if (isRecipesPath && parts.length === 2) {
-    if (method === 'GET') return handlers.listRecipes(req, res, null, url.searchParams);
-    if (method === 'POST') return handlers.createRecipe(req, res);
+  if (isExpensesPath && parts.length === 2) {
+    if (method === 'GET') return handlers.listExpenses(req, res, null, url.searchParams);
+    if (method === 'POST') return handlers.createExpense(req, res);
     return methodNotAllowed(res, 'GET, POST');
   }
 
-  if (isRecipesPath && parts.length === 3) {
+  if (isExpensesPath && parts.length === 3) {
     const id = parts[2];
-    if (method === 'GET') return handlers.getRecipe(req, res, id);
-    if (method === 'PUT') return handlers.replaceRecipe(req, res, id);
-    if (method === 'PATCH') return handlers.updateRecipe(req, res, id);
-    if (method === 'DELETE') return handlers.deleteRecipe(req, res, id);
+    if (method === 'GET') return handlers.getExpense(req, res, id);
+    if (method === 'PUT') return handlers.replaceExpense(req, res, id);
+    if (method === 'PATCH') return handlers.updateExpense(req, res, id);
+    if (method === 'DELETE') return handlers.deleteExpense(req, res, id);
     return methodNotAllowed(res, 'GET, PUT, PATCH, DELETE');
   }
 
