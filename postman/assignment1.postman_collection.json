@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Assignment 1 - Expenses API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "GET info",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] }
+      }
+    },
+    {
+      "name": "GET all expenses",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "GET filter by category",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses?category=food",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses"],
+          "query": [{ "key": "category", "value": "food" }]
+        }
+      }
+    },
+    {
+      "name": "GET one expense",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses/c5119a69-1156-4925-97b6-d276f1c00901",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses", "c5119a69-1156-4925-97b6-d276f1c00901"]
+        }
+      }
+    },
+    {
+      "name": "POST create expense",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Taxi\",\n  \"amount\": 1200,\n  \"category\": \"Transport\",\n  \"date\": \"2026-11-10\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "PUT replace expense",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Taxi\",\n  \"amount\": 1200,\n  \"category\": \"Transport\",\n  \"date\": \"2026-11-10\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses/c822fe01-2dcd-4bcb-81ba-3d7e61d45e71",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses", "c822fe01-2dcd-4bcb-81ba-3d7e61d45e71"]
+        }
+      }
+    },
+    {
+      "name": "PATCH update expense",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": 250\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses/c822fe01-2dcd-4bcb-81ba-3d7e61d45e71",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses", "c822fe01-2dcd-4bcb-81ba-3d7e61d45e71"]
+        }
+      }
+    },
+    {
+      "name": "DELETE expense",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses/d99d3086-251d-4f49-8ca9-9e3de3b220ad",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses", "d99d3086-251d-4f49-8ca9-9e3de3b220ad"]
+        }
+      }
+    },
+    {
+      "name": "ERROR invalid JSON (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ not json",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "ERROR validation (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"amount\": -5,\n  \"date\": \"bad\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    },
+    {
+      "name": "ERROR not found (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/expenses/does-not-exist",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "expenses", "does-not-exist"]
+        }
+      }
+    },
+    {
+      "name": "ERROR method not allowed (405)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/api/expenses", "host": ["{{baseUrl}}"], "path": ["api", "expenses"] }
+      }
+    }
+  ]
+}

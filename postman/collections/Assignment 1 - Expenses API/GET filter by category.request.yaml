@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{baseUrl}}/api/expenses?category=food"
+method: GET
+queryParams:
+  category: food
+order: 3000

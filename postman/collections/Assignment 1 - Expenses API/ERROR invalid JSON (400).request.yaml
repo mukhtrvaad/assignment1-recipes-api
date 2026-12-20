@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/expenses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{ not json"
+order: 9000

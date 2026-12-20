@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/expenses/c822fe01-2dcd-4bcb-81ba-3d7e61d45e71"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "description": "Taxi",
+      "amount": 1200,
+      "category": "Transport",
+      "date": "2026-11-10"
+    }
+order: 6000

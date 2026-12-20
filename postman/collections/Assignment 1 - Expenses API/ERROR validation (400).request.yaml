@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/expenses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "amount": -5,
+      "date": "bad"
+    }
+order: 10000

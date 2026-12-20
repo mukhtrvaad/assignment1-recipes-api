@@ -16,9 +16,7 @@ function validate(body, partial) {
     } else {
       errors.push('description must be a non-empty string');
     }
-  } else if (!partial) {
-    errors.push('description is required');
-  }
+  } 
 
   if (body.amount !== undefined) {
     if (typeof body.amount === 'number' && Number.isFinite(body.amount) && body.amount > 0) {

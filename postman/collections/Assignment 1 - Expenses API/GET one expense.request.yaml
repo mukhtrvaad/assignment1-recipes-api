@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/expenses/c5119a69-1156-4925-97b6-d276f1c00901"
+method: GET
+order: 4000

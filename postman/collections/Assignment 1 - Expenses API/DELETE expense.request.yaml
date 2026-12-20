@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/expenses/d99d3086-251d-4f49-8ca9-9e3de3b220ad"
+method: DELETE
+order: 8000
