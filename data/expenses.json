@@ -1,46 +1,46 @@
 [
   {
     "id": "c5119a69-1156-4925-97b6-d276f1c00901",
-    "name": "Spaghetti Carbonara",
-    "cuisine": "Italian",
-    "difficulty": "medium",
-    "cookingTime": 30,
+    "description": "Lunch at cafe",
+    "amount": 3500,
+    "category": "Food",
+    "date": "2026-11-01",
     "createdAt": "2026-11-01T10:00:00.000Z",
     "updatedAt": "2026-11-01T10:00:00.000Z"
   },
   {
     "id": "c822fe01-2dcd-4bcb-81ba-3d7e61d45e71",
-    "name": "Miso Soup",
-    "cuisine": "Japanese",
-    "difficulty": "easy",
-    "cookingTime": 15,
+    "description": "Bus ticket",
+    "amount": 200,
+    "category": "Transport",
+    "date": "2026-11-02",
     "createdAt": "2026-11-02T10:00:00.000Z",
     "updatedAt": "2026-11-02T10:00:00.000Z"
   },
   {
     "id": "b8582f84-f9c8-4586-bd7a-dd01e72da61b",
-    "name": "Beef Bourguignon",
-    "cuisine": "French",
-    "difficulty": "hard",
-    "cookingTime": 180,
+    "description": "Notebook and pens",
+    "amount": 1500,
+    "category": "Study",
+    "date": "2026-11-03",
     "createdAt": "2026-11-03T10:00:00.000Z",
     "updatedAt": "2026-11-03T10:00:00.000Z"
   },
   {
     "id": "12b8551f-601d-4fe0-8625-476151a564e8",
-    "name": "Chicken Tikka Masala",
-    "cuisine": "Indian",
-    "difficulty": "medium",
-    "cookingTime": 60,
+    "description": "Cinema",
+    "amount": 2500,
+    "category": "Entertainment",
+    "date": "2026-11-04",
     "createdAt": "2026-11-04T10:00:00.000Z",
     "updatedAt": "2026-11-04T10:00:00.000Z"
   },
   {
     "id": "d99d3086-251d-4f49-8ca9-9e3de3b220ad",
-    "name": "Guacamole",
-    "cuisine": "Mexican",
-    "difficulty": "easy",
-    "cookingTime": 10,
+    "description": "Groceries",
+    "amount": 8200,
+    "category": "Food",
+    "date": "2026-11-05",
     "createdAt": "2026-11-05T10:00:00.000Z",
     "updatedAt": "2026-11-05T10:00:00.000Z"
   }

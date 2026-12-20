@@ -1,45 +1,53 @@
+function isValidDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false;
+  }
+  const date = new Date(value);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 function validate(body, partial) {
   const errors = [];
   const data = {};
 
-  if (body.name !== undefined) {
-    if (typeof body.name === 'string' && body.name.trim() !== '') {
-      data.name = body.name;
+  if (body.description !== undefined) {
+    if (typeof body.description === 'string' && body.description.trim() !== '') {
+      data.description = body.description;
     } else {
-      errors.push('name must be a non-empty string');
+      errors.push('description must be a non-empty string');
     }
   } else if (!partial) {
-    errors.push('name is required');
+    errors.push('description is required');
   }
 
-  if (body.cuisine !== undefined) {
-    if (typeof body.cuisine === 'string' && body.cuisine.trim() !== '') {
-      data.cuisine = body.cuisine;
+  if (body.amount !== undefined) {
+    if (typeof body.amount === 'number' && Number.isFinite(body.amount) && body.amount > 0) {
+      data.amount = body.amount;
     } else {
-      errors.push('cuisine must be a non-empty string');
+      errors.push('amount must be a number greater than 0');
     }
   } else if (!partial) {
-    errors.push('cuisine is required');
+    errors.push('amount is required');
   }
 
-  if (body.difficulty !== undefined) {
-    if (['easy', 'medium', 'hard'].includes(body.difficulty)) {
-      data.difficulty = body.difficulty;
+  if (body.category !== undefined) {
+    if (typeof body.category === 'string' && body.category.trim() !== '') {
+      data.category = body.category;
     } else {
-      errors.push('difficulty must be one of: easy, medium, hard');
+      errors.push('category must be a non-empty string');
     }
   } else if (!partial) {
-    errors.push('difficulty is required');
+    errors.push('category is required');
   }
 
-  if (body.cookingTime !== undefined) {
-    if (Number.isInteger(body.cookingTime) && body.cookingTime > 0) {
-      data.cookingTime = body.cookingTime;
+  if (body.date !== undefined) {
+    if (isValidDate(body.date)) {
+      data.date = body.date;
     } else {
-      errors.push('cookingTime must be an integer greater than 0');
+      errors.push('date must be a valid date in format YYYY-MM-DD');
     }
   } else if (!partial) {
-    errors.push('cookingTime is required');
+    errors.push('date is required');
   }
 
   return { errors, data };

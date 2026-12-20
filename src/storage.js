@@ -1,7 +1,7 @@
 const fs = require('fs/promises');
 const path = require('path');
 
-const FILE = path.join(__dirname, '..', 'data', 'recipes.json');
+const FILE = path.join(__dirname, '..', 'data', 'expenses.json');
 
 async function writeAll(records) {
   await fs.mkdir(path.dirname(FILE), { recursive: true });
